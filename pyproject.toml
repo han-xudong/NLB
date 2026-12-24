@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nonlinear-label-budgets"
+version = "1.0.0"
+description = "Curvature shrinkage for pilot-affine prediction"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["numpy>=1.26"]
+
+[tool.setuptools]
+packages = ["nlb"]
+
+[dependency-groups]
+images = ["pillow==12.3.0"]

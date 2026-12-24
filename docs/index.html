@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="author" content="Xudong Han">
+  <meta name="author" content="Tuo Zhang">
+  <meta name="author" content="Zishang Zhang">
+  <meta name="author" content="Qinlin Yan">
+  <meta name="description" content="How does minimax prediction risk depend on how many labels a predictor can use nonlinearly? Start with a point on the unit circle and explore the geometric risk laws.">
+  <title>Nonlinear Label Budgets</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="vendor/katex/katex.min.js"></script>
+  <script defer src="measurements.js"></script>
+  <script defer src="main.js"></script>
+</head>
+
+<body id="top">
+<a class="skip" href="#overview">Skip to the paper</a>
+<header><div class="bar">
+  <a href="#top" class="brand" aria-label="Nonlinear Label Budgets home"><img src="mark.svg" width="48" height="36" alt="">NLB</a>
+  <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><i></i><i></i></button>
+  <nav id="nav" aria-label="Sections"><a href="#overview">Overview</a><a href="#theory">Risk laws</a><a href="#experiments">Simulations</a><a href="#results">Image experiments</a><a href="#cite">Citation</a></nav>
+  <a class="repo-link" href="https://github.com/han-xudong/NLB" aria-label="View the NLB repository on GitHub" title="GitHub repository">
+    <img src="vendor/octicons/mark-github-24.svg" width="24" height="24" alt="">
+  </a>
+</div><div class="progress"></div></header>
+<main>
+  <section class="hero wrap" aria-labelledby="title">
+    <div class="intro">
+      <h1 id="title">Nonlinear<br>Label Budgets<span class="subtitle"><span class="sr">: </span>How Geometry Determines Prediction Risk</span></h1>
+      <p class="authors"><span>Xudong Han</span>, <span>Tuo Zhang</span>, <span>Zishang Zhang</span>, <span>Qinlin Yan</span></p>
+      <p class="affiliation">Southern University of Science and Technology</p>
+      <div class="actions"><a class="primary" href="https://arxiv.org/abs/2612.39003">Paper</a><a href="https://github.com/han-xudong/NLB">Code</a><a href="#cite">BibTeX</a></div>
+    </div>
+    <img class="manifold" src="figures/geometry.svg" alt="A tangent plane at p on a curved surface. Pilot uncertainty is of order k to the minus one half along the plane and k to the minus one perpendicular to it.">
+  </section>
+  <section class="overview wrap" id="overview">
+    <h2>How many labels must a predictor use nonlinearly?</h2>
+    <p class="deck">One angle determines a point on the unit circle. We use the first&nbsp;<span class="tex">k</span> noisy observations as a pilot sample to estimate the point and draw its tangent.</p>
+    <p class="explain">Projecting later observations onto that tangent removes perpendicular noise but misses the gap to the true point. How much of the perpendicular component should we keep?</p>
+    <figure class="art overview-figure" data-panels="0-732 748-1408 1378-2014 2076-2650">
+      <img src="figures/label_budget_overview.png" width="2650" height="647" alt="Pilot and main labels, tangent uncertainty, the risk staircase and three readouts">
+      <figcaption><strong>How the pilot shapes risk.</strong> Uncertainty scales as <span class="tex">k^{-1/2}</span> along the tangent and <span class="tex">k^{-1}</span> perpendicular to it. Risk falls in steps as each component drops below the noise level.</figcaption>
+    </figure>
+    <p class="explain">The learner can use the pilot in any way to fix a matrix&nbsp;<span class="tex">A</span> and intercept&nbsp;<span class="tex">b</span>. The remaining labels&nbsp;<span class="tex">U</span> enter only through <span class="tex">AU+b</span>. We call <span class="tex">k</span> the <strong>nonlinear label budget</strong>.</p>
+    <p class="bridge">With all <span class="tex">n</span> labels available, how does minimax prediction risk depend on <span class="tex">k</span>?</p>
+  </section>
+
+  <section class="tint" id="theory"><div class="wrap">
+    <p class="label">01 &nbsp; / &nbsp; The minimax law</p>
+    <h2>Why does risk fall in steps?</h2>
+    <p class="deck">Each derivative of the signal can introduce a new direction. As the pilot grows, uncertainty in these directions falls below the noise level at different rates.</p>
+    <div class="pair">
+      <div>
+        <h3>Which directions count?</h3>
+        <p>On a known smooth manifold with Gaussian noise, the pilot’s location error is of order <span class="tex">k^{-1/2}</span>. A term of order <span class="tex">j</span> matters when its variance, of order <span class="tex">k^{-j}</span>, exceeds the main noise variance of about <span class="tex">1/n</span> for a small pilot fraction.</p>
+        <p>Let <span class="tex">R</span> be the minimax mean squared error for <span class="term">pilot-affine</span> rules. Away from the thresholds, the limit of <span class="tex">nR</span> counts the independent directions that remain uncertain.</p>
+      </div>
+      <div>
+        <h3>One curve, three risk levels</h3>
+        <p>Take the harmonic curve</p>
+        <div class="tex">h(t)=(\cos t,\sin t,\cos 2t,\sin 2t).</div>
+        <p>Its first three derivatives are independent. For <span class="tex">k=\lfloor n^\beta\rfloor</span>, the limit drops from <strong>3 to 2 to 1</strong> as <span class="tex">\beta</span> increases.</p>
+        <table class="compact">
+          <thead><tr><th>Pilot exponent <span class="tex">\beta</span></th><th>Orders retained</th><th>Limit of <span class="tex">nR</span></th></tr></thead>
+          <tbody>
+            <tr><td><span class="tex">1/4 &lt; \beta &lt; 1/3</span></td><td>1, 2, 3</td><td>3</td></tr>
+            <tr><td><span class="tex">1/3 &lt; \beta &lt; 1/2</span></td><td>1, 2</td><td>2</td></tr>
+            <tr><td><span class="tex">1/2 &lt; \beta &lt; 1</span></td><td>1</td><td>1</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <details><summary>The staircase theorem and its assumptions</summary>
+      <p>The signal lies on a fixed, known, compact, connected, smooth embedded manifold without boundary in a fixed ambient dimension. The two independent Gaussian statistics have the same mean and covariances <span class="tex">I/k</span> and <span class="tex">I/(n-k)</span>.</p>
+      <p>At each point, take the span of the derivatives of orders 1 through <span class="tex">q</span>. Write <span class="tex">D_q</span> for its largest dimension over the manifold. For a fixed integer <span class="tex">q\geq 1</span>, suppose <span class="tex">k\to\infty</span>, <span class="tex">k^q/n\to 0</span> and <span class="tex">n/k^{q+1}\to 0</span>. Then</p>
+      <div class="tex">nR \longrightarrow D_q.</div>
+      <p>Projection onto this span at the pilot estimate attains the bound. Repeated directions count once.</p>
+    </details>
+    <div class="subsection" id="geometry">
+      <h2>When does the circle’s curvature matter?</h2>
+      <p class="deck">An angular error <span class="tex">\Delta\theta</span> leaves a gap between the tangent and the true point.</p>
+      <div class="tex">1-\cos(\Delta\theta) \approx \frac{(\Delta\theta)^2}{2}</div>
+      <p class="explain">The pilot’s angular error is of order <span class="tex">1/\sqrt{k}</span>, so the gap is of order <span class="tex">1/k</span>. It matches the noise level <span class="tex">1/\sqrt{n}</span> when <span class="tex">k\asymp\sqrt{n}</span>.</p>
+      <p class="explain">Vary <span class="tex">c=k/\sqrt{n}</span> below. At <span class="tex">c=1</span>, the circle’s limiting risk is <span class="tex">4/3</span>, with one unit from the tangent and a third from curvature. Zero denotes the limit as <span class="tex">c\to 0^+</span>.</p>
+      <figure class="viewer" id="transition">
+        <div class="toolbar">
+          <div class="switch" role="group" aria-label="Signal geometry">
+            <button data-model="circle" aria-pressed="true">Circle</button><button data-model="torus" aria-pressed="false">Product torus</button>
+          </div>
+          <div class="metric">Scaled pilot <span><span class="tex">c=</span> <output for="budget" id="ratio">0.00</output></span></div>
+          <div class="metric">Limiting risk <span><span class="tex">nR\to</span> <output for="budget" id="risk">2.000</output></span></div>
+        </div>
+        <div class="plots">
+          <svg id="shape" viewBox="0 0 360 282" role="img" aria-label="Unit circle, pilot tangent and schematic angular uncertainty"></svg>
+          <svg id="curve" viewBox="0 0 560 282" role="img" aria-label="Normalized risk limit and finite-sample estimates for curvature shrinkage"></svg>
+        </div>
+        <div class="controls">
+          <button id="play"><span aria-hidden="true">▶</span> Play</button>
+          <button id="reset"><span aria-hidden="true">↺</span> Reset</button>
+          <input id="budget" aria-label="Scaled pilot budget k over square root n" type="range" min="0" max="3" step="0.01" value="0">
+        </div>
+        <div id="limit-formula">
+          <div data-limit="circle"><div class="tex">nR\longrightarrow 1+\frac{1}{1+2c^2}</div></div>
+          <div data-limit="torus" hidden><div class="tex">nR\longrightarrow 2+\frac{1}{1+2c^2}+\frac{2}{2+c^2}</div></div>
+        </div>
+        <figcaption><strong>Curvature transition.</strong> <span id="shape-note">The violet arc shows pilot uncertainty. The orange line is the tangent.</span> The curve gives the minimax limit. Points show simulations at <span class="tex">n=16{,}384</span> with ±1 standard error.</figcaption>
+      </figure>
+      <details><summary>The critical limit in any fixed dimension</summary>
+        <p>Let <span class="tex">k/\sqrt{n}\to c&gt;0</span>. Under the same Gaussian assumptions, write <span class="tex">d</span> for the intrinsic dimension of the known manifold <span class="tex">M</span>. At each <span class="tex">x\in M</span>, let <span class="tex">\lambda_j(x)</span> be the eigenvalues of the normal curvature covariance. Then</p>
+        <div class="tex">nR \longrightarrow d + \max_{x\in M}\sum_j \frac{\lambda_j(x)}{c^2+\lambda_j(x)}.</div>
+        <p>This is the covariance of half the second fundamental form evaluated twice on the same standard tangent Gaussian. The unit circle has one normal eigenvalue, <span class="tex">1/2</span>. The product <span class="tex">S^1(1)\times S^1(1/2)</span> in <span class="tex">\mathbb{R}^4</span> has two, <span class="tex">1/2</span> and <span class="tex">2</span>. Correcting the mean displacement and shrinking normal components attains the limit.</p>
+      </details>
+      <details><summary>Can a vanishing pilot fraction remove a growing cost?</summary>
+        <p>Yes, on a constructed sequence of dense rotation templates. Both predictors receive the same noisy source calibration. With <span class="tex">k=\lfloor n^\beta\rfloor</span> and <span class="tex">1/2&lt;\beta&lt;1</span>, <span class="term">pilot-affine</span> normalized risk tends to 3. The fixed-affine risk grows as <span class="tex">Q^2</span>, where <span class="tex">Q\log Q=\log n</span>. This example lets the ambient dimension grow.</p>
+      </details>
+    </div>
+  </div></section>
+
+  <section class="wrap block" id="experiments">
+    <p class="label">02 &nbsp; / &nbsp; Testing the geometric predictions</p>
+    <h2>What does each correction buy?</h2>
+    <p class="deck">On the product torus, correcting the tangent estimate lowers normalized risk from 5.653 to 4.383. Shrinkage brings it to <strong>2.986</strong>, near the predicted limit of 3.</p>
+    <figure class="table-figure">
+      <div class="scroll" role="region" tabindex="0" aria-label="Normalized risks at the square-root budget"><table aria-describedby="risk-caption" class="ablation"><thead><tr><th scope="col">Readout</th><th scope="col">Unit circle</th><th scope="col">Nonconvex curve</th><th scope="col">Product torus</th></tr></thead><tbody><tr><th scope="row">Raw tangent</th><td>1.881 ± 0.151</td><td>1.751 ± 0.146</td><td>5.653 ± 0.418</td></tr>
+<tr><th scope="row">Corrected tangent</th><td>1.614 ± 0.123</td><td>1.539 ± 0.116</td><td>4.383 ± 0.311</td></tr>
+<tr><th scope="row">Shrinkage without correction</th><td>1.509 ± 0.068</td><td>1.391 ± 0.050</td><td>3.211 ± 0.063</td></tr>
+<tr class="chosen"><th scope="row">Curvature shrinkage</th><td>1.389 ± 0.055</td><td>1.312 ± 0.041</td><td>2.986 ± 0.047</td></tr>
+<tr><th scope="row">Full second-order</th><td>2.016 ± 0.000</td><td>2.016 ± 0.000</td><td>4.031 ± 0.000</td></tr>
+<tr><th scope="row">Global posterior-affine</th><td>1.382 ± 0.055</td><td>1.285 ± 0.031</td><td>2.934 ± 0.038</td></tr>
+<tr><th scope="row">All-label OLS</th><td>2.001 ± 0.001</td><td>1.999 ± 0.001</td><td>4.000 ± 0.001</td></tr>
+</tbody></table></div>
+      <figcaption id="risk-caption"><strong>Risk at <span class="tex">n=16{,}384</span> and <span class="tex">k=128</span>.</strong> Entries average normalized conditional risk equally across phases, with standard errors from pilot sampling. For the nonconvex curve, this average differs from worst-case risk.</figcaption>
+    </figure>
+    <p class="explain">Curvature shrinkage beats tangent projection in all 27 settings and full second-order projection in 26.</p>
+    <figure class="art" data-panels="0-690 690-1344 1344-1998 1998-2650">
+      <img src="figures/critical_curvature_main.png" width="2650" height="824" loading="lazy" alt="Simulated risk staircase, product torus, local curvature and normal model error">
+      <figcaption><strong>Risk across geometries.</strong> Dotted lines mark theoretical limits. On the torus, moving right means a smaller pilot. The last two panels isolate local curvature and model error.</figcaption>
+    </figure>
+    <details><summary>When the pilot selects the wrong part of the curve</summary><p>At <span class="tex">n=1{,}024</span> and <span class="tex">k=16</span>, averaging over possible locations before fixing the affine map gives a certified worst-case normalized risk of at most 1.81. In a separate 64-phase check, mean risk was 1.711&nbsp;±&nbsp;0.010 versus 2.392&nbsp;±&nbsp;0.296 for local shrinkage.</p></details>
+    <div class="subsection">
+      <h2>A quadratic readout needs a smaller pilot.</h2>
+      <p class="deck">Squaring the tangent estimate recovers the curvature displacement. On a known manifold, a pilot growing faster than <span class="tex">n^{1/3}</span> but slower than <span class="tex">n</span> suffices to reach the intrinsic risk constant.</p>
+    <figure class="art narrow" data-panels="0-1340 1340-2650">
+      <img src="figures/budget_staircase.png" width="2650" height="1004" loading="lazy" alt="Risk levels for different pilot exponents and affine versus quadratic risks as label count grows">
+      <figcaption><strong>Harmonic curve.</strong> At <span class="tex">k=\lfloor n^{0.4}\rfloor</span>, affine risk approaches 2 and quadratic risk approaches 1.</figcaption>
+    </figure>
+    <div class="pair">
+      <div><h3>Learning the geometry</h3><p>For an eight-dimensional signal with <span class="tex">n=16{,}384</span>, increasing the source sample from 128 to 2,048 lowers quadratic risk from <b>2.397 to 1.105</b>. The predicted values are 2.427 and 1.110.</p></div>
+      <div><h3>Departing from the geometry</h3><p>A floor on normal weights improves all 18 settings. For displacements up to <span class="tex">2/\sqrt{n}</span> off the nonconvex curve, risk falls from <b>3.468 to 1.826</b>, versus 2.000 for OLS.</p></div>
+    </div>
+    <details><summary>How does the optimal rule protect against model error?</summary>
+      <p>Allow an unknown displacement perpendicular to the manifold of length at most <span class="tex">\rho/\sqrt{n}</span>. At the critical budget, let <span class="tex">\tau</span> be the limit of <span class="tex">n/k^2</span>. The nominal normal weights are <span class="tex">s_j/(1+s_j)</span>, where <span class="tex">s_j=\tau\lambda_j</span>. A zero eigenvalue would discard that direction.</p>
+      <p>The robust rule replaces each <span class="tex">s_j</span> by <span class="tex">\max\{s_j,t\}</span>. At each location, choose the floor <span class="tex">t</span> to satisfy</p>
+      <div class="tex">\sum_j \max\{t-s_j,0\}=\rho^2.</div>
+      <p>When <span class="tex">\rho=0</span>, take <span class="tex">t=0</span>. The intrinsic dimension plus the largest sum of the adjusted weights over the manifold gives the limiting normalized minimax risk.</p>
+    </details>
+    <details><summary>Source precision and the learned-feature limit</summary>
+      <p>The source sample estimates 40 coefficients at noise standard deviation 0.02. For this curve with second-harmonic amplitude 1 and <span class="tex">k=\sqrt{n}</span>, the predicted limit is <span class="tex">1+7a/(1+a)</span>, where <span class="tex">a=5n(0.02)^2/m</span>. Each row uses 128 independent source cohorts with 16 targets per cohort.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="Learned geometry"><table><thead><tr><th scope="col">Target <span class="tex">n</span></th><th scope="col">Source <span class="tex">m</span></th><th scope="col">Affine</th><th scope="col">Quadratic</th><th scope="col">Joint nonlinear</th><th scope="col">Limit</th></tr></thead><tbody><tr><th scope="row">4096</th><td>128</td><td>1.677</td><td>1.431</td><td>1.407</td><td>1.421</td></tr>
+<tr><th scope="row">4096</th><td>512</td><td>1.368</td><td>1.123</td><td>1.089</td><td>1.110</td></tr>
+<tr><th scope="row">4096</th><td>2048</td><td>1.277</td><td>1.012</td><td>0.991</td><td>1.028</td></tr>
+<tr><th scope="row">16384</th><td>128</td><td>2.573</td><td>2.397</td><td>2.383</td><td>2.427</td></tr>
+<tr><th scope="row">16384</th><td>512</td><td>1.652</td><td>1.415</td><td>1.399</td><td>1.421</td></tr>
+<tr><th scope="row">16384</th><td>2048</td><td>1.343</td><td>1.105</td><td>1.094</td><td>1.110</td></tr>
+</tbody></table></div>
+      <p>Consider a known compact smooth feature manifold, an unknown well-conditioned linear map and Gaussian source regression with identity design Gram matrix. Suppose <span class="tex">n\sigma_s^2/m\to\gamma&lt;\infty</span>, <span class="tex">k/n\to 0</span> and <span class="tex">n/k^3\to 0</span>. The pointwise normalized risk tends to</p>
+      <div class="tex">d+(N-d)\frac{\gamma\lVert f\rVert^2}{1+\gamma\lVert f\rVert^2}.</div>
+      <p>Maximizing over features gives the minimax constant for this source model.</p>
+    </details>
+    </div>
+  </section>
+
+  <section class="tint" id="results"><div class="wrap">
+    <p class="label">03 &nbsp; / &nbsp; Captured views</p>
+    <h2>Does adapting the readout help on real images?</h2>
+    <p class="deck">On the circle, the pilot estimates a tangent. In an image, can it choose better weights for predicting missing pixels?</p>
+    <p class="explain">We observe 80 pixels in a <span class="tex">32\times32</span> grayscale image and predict the other 944. The first 16 pixels configure a <span class="term">rank-two</span> matrix that reduces the next 64 to two weighted sums.</p>
+    <p class="explain">Both predictors know the object’s identity. Its pose is hidden. They share the source model, rank and pilot-dependent means. Only the configured matrix varies with the pilot.</p>
+    <details><summary>When is changing the matrix guaranteed to help?</summary>
+      <p>Given pilot <span class="tex">Z</span>, let <span class="tex">C</span> be the conditional cross-covariance of targets and main measurements, and <span class="tex">S</span> the positive definite conditional covariance of the measurements. The optimal <span class="term">rank-<span class="tex">r</span></span> matrix is</p>
+      <div class="tex">B_r(Z)=\bigl[CS^{-1/2}\bigr]_r\,S^{-1/2}</div>
+      <p>The oracle gain <span class="tex">G</span> over the optimal fixed matrix is nonnegative. For jointly Gaussian data it is zero because the conditional covariances do not change with the pilot. With exact means and <span class="tex">S</span>, configuration still helps if</p>
+      <div class="tex">4\sqrt{\mathcal E\delta}+4\delta &lt; G.</div>
+      <p>Here <span class="tex">\mathcal E</span> is the mean squared truncation residual and <span class="tex">\delta</span> is the mean squared estimation error for the whitened cross-covariance.</p>
+      <p>In a controlled rank-one model with 128 source samples per pilot state, the guaranteed reduction is 0.1493. The measured reduction is 0.5104&nbsp;±&nbsp;0.0010 (SE).</p>
+    </details>
+    <h3 class="result-title">Error falls on 94 of 100 COIL-100 objects.</h3>
+    <p class="explain">With settings from <span class="term">COIL-20</span>, mean per-object MSE drops by <strong>16.30%</strong>. Individual changes range from a 37.83% increase to a 61.24% reduction.</p>
+      <figure class="viewer distribution" id="distribution" hidden>
+        <div class="gain-head">
+          <label for="collection">MSE reduction by <span id="unit-type">object</span></label>
+          <select id="collection" aria-label="Collection"></select>
+        </div>
+        <div class="gain-stats"><span id="gain-mean"></span><output id="unit-gain" for="collection gain-plot"></output></div>
+        <div class="gain-grid">
+          <div id="gain-axis" aria-hidden="true"></div>
+          <div id="gain-plot" role="slider" aria-label="Units sorted by MSE reduction" aria-valuemin="1" aria-describedby="gain-caption" tabindex="0"></div>
+        </div>
+        <figcaption id="gain-caption"><strong>Per-object and per-sequence gains.</strong> Violet favors the configured matrix and orange favors the fixed one. The dashed line marks the mean. Select a bar or use the arrow keys to inspect it.</figcaption>
+      </figure>
+      <p class="explain">At 512-pixel resolution on MVImgNet, increasing observed locations from 80 to 320 reduces the mean gain from 5.45% to 2.89%. The pilot uses one fifth of the locations in each setting.</p>
+      <figure class="table-figure">
+        <div class="scroll" role="region" aria-label="Captured-view results" tabindex="0">
+        <table aria-describedby="matched-caption" class="results">
+          <thead><tr><th scope="col">Collection</th><th scope="col">Configured</th><th scope="col">Fixed</th><th scope="col">Gain</th><th scope="col">95% interval</th><th scope="col">Wins</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">COIL-20</th><td>3.280</td><td>3.777</td><td><i style="--bar:87.21%"></i>14.83%</td><td>[10.54, 19.10]</td><td>19/20</td></tr>
+            <tr><th scope="row">COIL-100</th><td>1.568</td><td>1.876</td><td><i style="--bar:95.90%"></i>16.30%</td><td>[13.81, 18.66]</td><td>94/100</td></tr>
+            <tr><th scope="row">CO3D</th><td>9.125</td><td>9.526</td><td><i style="--bar:25.75%"></i>4.38%</td><td>[3.20, 5.63]</td><td>16/16</td></tr>
+            <tr><th scope="row">MVImgNet RGB 256/80</th><td>8.723</td><td>9.191</td><td><i style="--bar:35.10%"></i>5.97%</td><td>[4.30, 7.73]</td><td>24/24</td></tr>
+            <tr><th scope="row">MVImgNet RGB 512/80</th><td>10.086</td><td>10.602</td><td><i style="--bar:32.07%"></i>5.45%</td><td>[4.22, 6.74]</td><td>24/24</td></tr>
+            <tr><th scope="row">MVImgNet RGB 512/320</th><td>9.923</td><td>10.237</td><td><i style="--bar:17.01%"></i>2.89%</td><td>[1.95, 3.95]</td><td>22/24</td></tr>
+          </tbody>
+        </table>
+      </div>
+        <figcaption id="matched-caption"><strong>Matched <span class="term">rank-two</span> readouts.</strong> MSE is scaled by <span class="tex">10^3</span>. Gains average relative reductions within objects or sequences. The 95% intervals resample whole objects or sequences. In MVImgNet rows, 512/80 means a 512-pixel long edge and 80 observed locations.</figcaption>
+      </figure>
+  </div></section>
+  <section class="wrap block" id="allocation">
+    <p class="label">04 &nbsp; / &nbsp; Choosing the budget</p>
+    <h2>What if we wait for 64 pixels?</h2>
+    <p class="deck">With the same 80 pixels, the source model chooses a 64/16 split. Compared with 16/64, MSE falls by <b>4.90%</b> on <span class="term">COIL-20</span>, <b>7.35%</b> on CO3D and <b>2.23%</b> on MVImgNet.</p>
+    <figure class="art" data-panels="0-910 910-1768 1768-2650" data-legend="104">
+      <img src="figures/source_online_budget.png" width="2650" height="763" loading="lazy" alt="Risk by pilot allocation on COIL-20, CO3D and grayscale MVImgNet">
+      <figcaption><strong>Pilot allocation.</strong> Diamonds mark the source model’s choices. The horizontal line uses all 80 observations nonlinearly.</figcaption>
+    </figure>
+    <h3 class="result-title">Can the budget adapt to each object?</h3>
+    <p class="explain">On 200 ALOI objects with added noise (<span class="tex">\sigma=0.10</span>), a 10% risk tolerance gave an average pilot size of 50.43. Compared with always using 64, this saved <strong>21.21%</strong> of pilot pixels at a 1.72% increase in mean within-object risk.</p>
+    <figure class="art" data-panels="0-876 876-1756 1756-2650">
+      <img src="figures/geometric_budget_prediction.png" width="2650" height="840" loading="lazy" alt="Source forecasts, measured risks and an equal-budget comparison on 200 ALOI objects">
+      <figcaption><strong>Equal average budgets on ALOI.</strong> Object-specific budgets lower mean error by 6.09% (95% interval 4.84–7.58%) relative to the best object-independent mixture.</figcaption>
+    </figure>
+    <div class="subsection">
+      <h2>Do fewer summaries make prediction faster?</h2>
+      <p class="deck">On <span class="term">COIL-20</span>, the rank-eight readout and full Gaussian process have similar MSE. The confidence interval for their difference includes zero. The full GP runs faster because it avoids computing a new matrix for every pilot.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="COIL-20 accuracy and complete CPU prediction time"><table><thead><tr><th scope="col">COIL-20 predictor</th><th scope="col">Main rank</th><th scope="col">MSE <span class="tex">\times 10^3</span></th><th scope="col">Time (µs)</th></tr></thead><tbody><tr><th scope="row">Configured</th><td>2</td><td>3.280</td><td>73.36</td></tr>
+<tr><th scope="row">Configured</th><td>8</td><td>3.185</td><td>83.66</td></tr>
+<tr><th scope="row">Full GP</th><td>24–35</td><td>3.195</td><td>7.53</td></tr>
+</tbody></table></div>
+      <h3 class="result-title">Precomputing the maps</h3>
+      <p class="explain">On a separate set of 40 ALOI objects, the pilot selects one of 32 precomputed rank-two maps. Compared with the full source-feature GP, aggregate MSE falls by <b>34.9%</b>, with gains on 39 objects.</p>
+      <figure class="table-figure">
+        <div class="scroll" role="region" tabindex="0" aria-label="Precomputed ALOI comparison"><table aria-describedby="timing-caption"><thead><tr><th scope="col">ALOI predictor</th><th scope="col">MSE <span class="tex">\times 10^3</span></th><th scope="col">Time (µs)</th></tr></thead><tbody><tr class="chosen"><th scope="row">Configured library, 48/32</th><td>0.5413</td><td>0.836</td></tr>
+<tr><th scope="row">All-input nonlinear library</th><td>0.5410</td><td>0.880</td></tr>
+<tr><th scope="row">Full source-feature GP</th><td>0.8310</td><td>4.037</td></tr>
+</tbody></table></div>
+        <figcaption id="timing-caption"><strong>Online CPU time.</strong> Each prediction maps 80 inputs in memory to 944 outputs. Times average task medians over nine interleaved repeats and exclude training, sensing and communication.</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="tint" id="scope"><div class="wrap">
+    <p class="label">05 &nbsp; / &nbsp; Scope of the evidence</p>
+    <h2>Where does the theory carry over?</h2>
+    <p class="deck">On Washington RGB-D, we tested two predictions separately. Can we forecast risk at a given budget? How fast must that budget grow?</p>
+    <p class="explain">After adding Gaussian noise to two image-derived coordinates, mean relative forecast error was <b>4.62%</b> on eligible scales for 15 of 40 objects, versus <b>15.30%</b> across all objects and scales.</p><p class="explain">The pilot size where <span class="tex">nR</span> crosses 1.5 grew with exponent <strong>0.653</strong> (95% interval 0.600–0.711). It failed the equivalence test for <span class="tex">1/2</span>. Over this range, <span class="tex">2/3</span> fit better.</p>
+    <figure class="art" data-panels="0-885 885-1750 1750-2650">
+      <img src="figures/captured_curvature_laws.png" width="2650" height="948" loading="lazy" alt="Forecast versus measured risk, alternative scaling exponents and the observed risk crossing">
+      <figcaption><strong>Risk forecasts and scaling.</strong> The last panel shows each object’s estimated exponent. The shaded band marks the prespecified equivalence range <span class="tex">[0.4,0.6]</span>.</figcaption>
+    </figure>
+  </div></section>
+  <section class="wrap block" id="cite">
+    <h2>Citation</h2>
+    <div class="snippet">
+      <button class="copy" data-copy="bib" type="button" aria-label="Copy BibTeX" title="Copy BibTeX">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
+        <span role="status"></span>
+      </button>
+      <pre id="bib"><code>@misc{han2026nonlinearlabelbudgetsgeometry,
+  title         = {Nonlinear Label Budgets: How Geometry Determines Prediction Risk},
+  author        = {Xudong Han and Tuo Zhang and Zishang Zhang and Qinlin Yan},
+  year          = {2026},
+  eprint        = {2612.39003},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2612.39003}
+}</code></pre>
+    </div>
+  </section>
+</main>
+</body>
+</html>

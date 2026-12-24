@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 0 644 420" fill="none">
+<title>Local displacement on a smooth manifold</title>
+<desc>A tangent plane touches a curved surface at p. Pilot uncertainty in the plane scales as k to the minus one half. Normal displacement due to curvature scales as k to the minus one.</desc>
+<defs>
+<linearGradient id="surface" x1="0" y1=".5" x2="1" y2=".85">
+<stop stop-color="#fdfcff"/><stop offset=".52" stop-color="#efecff"/><stop offset="1" stop-color="#d9d1ff"/>
+</linearGradient>
+<linearGradient id="pane" x1="0" y1="0" x2=".8" y2="1">
+<stop stop-color="#b5eef5" stop-opacity=".77"/><stop offset="1" stop-color="#a9e9f5" stop-opacity=".45"/>
+</linearGradient>
+<marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6L1.6 3Z" fill="#079caf"/></marker>
+</defs>
+<path d="M7.00,316.00Q226.00,182.00 445.00,396.00Q532.00,236.00 619.00,220.00Q400.00,36.00 181.00,200.00Q94.00,186.00 7.00,316.00Z" fill="url(#surface)" stroke="#8d75e1" stroke-width="1.05"/>
+<path d="M26.91,304.54Q113.91,173.17 200.91,185.81M14.91,304.48Q233.91,169.12 452.91,381.75M46.82,294.51Q133.82,161.79 220.82,173.06M22.82,293.55Q241.82,156.83 460.82,368.10M66.73,285.93Q153.73,151.83 240.73,161.74M30.73,283.22Q249.73,145.13 468.73,355.04M86.64,278.78Q173.64,143.32 260.64,151.87M38.64,273.49Q257.64,134.03 476.64,342.58M106.55,273.07Q193.55,136.25 280.55,143.43M46.55,264.35Q265.55,123.53 484.55,330.71M126.45,268.79Q213.45,130.61 300.45,136.43M54.45,255.80Q273.45,113.62 492.45,319.44M146.36,265.96Q233.36,126.41 320.36,130.87M62.36,247.85Q281.36,104.31 500.36,308.76M166.27,264.56Q253.27,123.65 340.27,126.74M70.27,240.50Q289.27,95.59 508.27,298.68M186.18,264.60Q273.18,122.33 360.18,124.06M78.18,233.74Q297.18,87.46 516.18,289.19M206.09,266.08Q293.09,122.45 380.09,122.81M86.09,227.57Q305.09,79.93 524.09,280.30M226.00,269.00Q313.00,124.00 400.00,123.00M94.00,222.00Q313.00,73.00 532.00,272.00M245.91,273.36Q332.91,126.99 419.91,124.63M101.91,217.02Q320.91,66.66 539.91,264.30M265.82,279.15Q352.82,131.42 439.82,127.69M109.82,212.64Q328.82,60.92 547.82,257.19M285.73,286.38Q372.73,137.29 459.73,132.20M117.73,208.86Q336.73,55.77 555.73,250.68M305.64,295.05Q392.64,144.60 479.64,138.14M125.64,205.67Q344.64,51.21 563.64,244.76M325.55,305.16Q412.55,153.34 499.55,145.52M133.55,203.07Q352.55,47.26 571.55,239.44M345.45,316.70Q432.45,163.52 519.45,154.34M141.45,201.07Q360.45,43.89 579.45,234.71M365.36,329.69Q452.36,175.14 539.36,164.60M149.36,199.67Q368.36,41.12 587.36,230.58M385.27,344.11Q472.27,188.20 559.27,176.29M157.27,198.86Q376.27,38.95 595.27,227.04M405.18,359.97Q492.18,202.69 579.18,189.42M165.18,198.64Q384.18,37.37 603.18,224.10M425.09,377.26Q512.09,218.63 599.09,203.99M173.09,199.02Q392.09,36.39 611.09,221.75" stroke="#8d75dc" stroke-opacity=".45" stroke-width=".66"/>
+<path d="M7.00,316.00Q226.00,182.00 445.00,396.00" stroke="#6a4cd0" stroke-width="1.3"/>
+<polygon points="66.04,202.30 412.06,241.80 559.96,117.70 213.94,78.20" fill="url(#pane)" stroke="#30bbcc" stroke-width="1.1"/>
+<g stroke="#079caf" stroke-width="2.45" marker-end="url(#tip)">
+<path d="M313 160L201.10,118.20"/><path d="M313 160L460.72,132.08"/>
+</g>
+<path d="M313 160V38" stroke="#df711a" stroke-width="2.8"/><path d="M306 41L313 27L320 41Z" fill="#df711a"/>
+<circle cx="313" cy="160" r="6.3" fill="#151c47" stroke="#fff" stroke-width="1.3"/>
+<path d="M118 60 Q120 103 166 115" stroke="#079caf" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#tip)"/>
+<g font-family="Georgia, Times New Roman, serif" font-size="28" font-style="italic">
+<text x="82" y="49" fill="#007f92">k<tspan font-style="normal" font-size="18" dy="-12">−1/2</tspan></text>
+<text x="326" y="36" fill="#c65c0b">k<tspan font-style="normal" font-size="18" dy="-12">−1</tspan></text>
+<text x="472" y="100" fill="#007f92">T<tspan dy="6" font-size="17">p</tspan><tspan dy="-6"> M</tspan></text>
+<text x="299" y="186" fill="#151c47">p</text>
+<text x="44" y="361" fill="#5843b0" font-size="32">M</text>
+</g></svg>
